@@ -4,8 +4,8 @@
  * Deployment:    AKfycbykQl3IQMAee0VWzYbw5YXgaUHeNcBvw7KoWDVnyj3hDMyjXEhE8GRlfEMkq-avcVX_4g
  *
  * Targeted edit of the working webhook (25 Oct 2026). Unchanged: sheet ID,
- * 7-point scoring and thresholds, candidate email, Calendly block,
- * shortlist alert. Changed: York submissions go to the 'Able carers' tab; non-care roles (cook, kitchen, cleaner, laundry, activities, maintenance) use their own 6-point scoring;
+ * 7-point scoring and thresholds, candidate email,
+ * shortlist alert. Changed: the candidate email no longer carries a booking button (the manager calls within 24 hours); York submissions go to the 'Able carers' tab; non-care roles (cook, kitchen, cleaner, laundry, activities, maintenance) use their own 6-point scoring;
  * right-to-work answers other than a clear "no sponsorship needed" are flagged 'Review - Right to work' for the manager instead of auto-rejected. Added: three appended columns (Start Availability, Channel, Campaign),
  * field normalisation, JSON responses, a try/catch around the sheet write that emails
  * recruitment@ with the payload on failure, and testAllRoutes().
@@ -202,8 +202,7 @@ function sendEmails(app) {
       emailSubject: 'Thanks for applying — The Old Parsonage',
       signOff: 'The Team at The Old Parsonage<br>Roseville Care Group',
       senderName: 'The Old Parsonage Careers',
-      managerEmail: 'manager.oldparsonage@rosevillecaregroup.co.uk',
-      calendlyUrl: 'https://calendly.com/manager-oldparsonage-rosevillecaregroup/application-call-the-old-parsonage'
+      managerEmail: 'manager.oldparsonage@rosevillecaregroup.co.uk'
     };
   } else if (source.indexOf('Limetree') > -1) {
     config = {
@@ -211,8 +210,7 @@ function sendEmails(app) {
       emailSubject: 'Thanks for applying — Limetree House',
       signOff: 'The Team at Limetree House<br>Roseville Care Group',
       senderName: 'Limetree House Careers',
-      managerEmail: 'manager.limetrees@rosevillecaregroup.co.uk',
-      calendlyUrl: 'https://calendly.com/manager-limetrees-rosevillecaregroup/application-call-limetree-house'
+      managerEmail: 'manager.limetrees@rosevillecaregroup.co.uk'
     };
   } else if (source.indexOf('Lodge') > -1) {
     config = {
@@ -220,8 +218,7 @@ function sendEmails(app) {
       emailSubject: 'Thanks for applying — The Lodge',
       signOff: 'The Team at The Lodge<br>Roseville Care Group',
       senderName: 'The Lodge Careers',
-      managerEmail: 'manager.lodge@rosevillecaregroup.co.uk',
-      calendlyUrl: 'https://calendly.com/manager-lodge-rosevillecaregroup/application-call-the-lodge'
+      managerEmail: 'manager.lodge@rosevillecaregroup.co.uk'
     };
   } else {
     config = {
@@ -229,17 +226,8 @@ function sendEmails(app) {
       emailSubject: 'Thanks for applying — Able Carers',
       signOff: 'The Team at Able Carers<br>Roseville Care Group',
       senderName: 'Able Carers Careers',
-      managerEmail: 'manager.ablecarers@rosevillecaregroup.co.uk',
-      calendlyUrl: 'https://calendly.com/manager-ablecarers-rosevillecaregroup/application-call-able-carers'
+      managerEmail: 'manager.ablecarers@rosevillecaregroup.co.uk'
     };
-  }
-
-  // ── Calendly block for Shortlisted candidates ──
-  var calendlyBlock = '';
-  if (status === 'Shortlist') {
-    calendlyBlock =
-      '<p>To make things easy, you can book a time that suits you using the link below. Simply pick a slot and we\'ll call you then.</p>' +
-      '<p style="margin:20px 0;"><a href="' + config.calendlyUrl + '" style="display:inline-block;background:#2d4a2d;color:#ffffff;padding:12px 28px;border-radius:4px;text-decoration:none;font-weight:bold;">Book Your Call</a></p>';
   }
 
   // ── Candidate auto-response email ──
@@ -252,7 +240,6 @@ function sendEmails(app) {
             '<h2 style="color:#2d4a2d;">Hi ' + firstName + ',</h2>' +
             '<p>Thank you so much for getting in touch — we\'re really pleased you\'re interested in joining our team at ' + config.brandName + '.</p>' +
             '<p>We\'ve received your application and one of our team will give you a quick call within the next 24 hours to have an informal chat. It\'s nothing formal — just a chance for us to tell you a bit more about the role and for you to ask any questions.</p>' +
-            calendlyBlock +
             '<p>If you have any questions in the meantime, feel free to reply to this email.</p>' +
             '<br><p>Warm regards,<br><strong>' + config.signOff + '</strong></p></div>',
           name: config.senderName
